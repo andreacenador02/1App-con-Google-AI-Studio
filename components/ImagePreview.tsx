@@ -3,11 +3,11 @@ import React, { useState, useEffect } from 'react';
 
 interface ImagePreviewProps {
     originalImage: string | null;
+    originalMimeType: string | undefined;
     generatedImage: string | null;
-    generatedVideo: string | null;
+    generatedMimeType: string | undefined;
     isLoading: boolean;
     loadingMessage: string;
-    fileType: string | undefined;
 }
 
 const LoadingSpinner: React.FC<{ message: string }> = ({ message }) => (
@@ -25,9 +25,11 @@ const CompareHandle: React.FC = () => (
     </div>
 );
 
-export const ImagePreview: React.FC<ImagePreviewProps> = ({ originalImage, generatedImage, generatedVideo, isLoading, loadingMessage, fileType }) => {
+export const ImagePreview: React.FC<ImagePreviewProps> = ({ originalImage, originalMimeType, generatedImage, generatedMimeType, isLoading, loadingMessage }) => {
     const [sliderPosition, setSliderPosition] = useState(50);
-    const mimeType = fileType || 'image/jpeg';
+    
+    const finalOriginalMimeType = originalMimeType || 'image/jpeg';
+    const finalGeneratedMimeType = generatedMimeType || finalOriginalMimeType;
 
     useEffect(() => {
         if (generatedImage) {
@@ -42,22 +44,6 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({ originalImage, gener
             </div>
         );
     }
-    
-    if (generatedVideo && !isLoading) {
-        return (
-             <div className="relative w-full aspect-video rounded-lg shadow-lg overflow-hidden group">
-                <video
-                    key={generatedVideo}
-                    src={generatedVideo}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    className="w-full h-full object-cover"
-                />
-             </div>
-        )
-    }
 
     const hasComparison = generatedImage && !isLoading;
 
@@ -65,7 +51,7 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({ originalImage, gener
         <div className="relative w-full aspect-video rounded-lg shadow-lg overflow-hidden group">
             {isLoading && <LoadingSpinner message={loadingMessage} />}
             <img
-                src={`data:${mimeType};base64,${originalImage}`}
+                src={`data:${finalOriginalMimeType};base64,${originalImage}`}
                 alt="Miniatura original"
                 className="w-full h-full object-cover"
             />
@@ -76,7 +62,7 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({ originalImage, gener
                     style={{ clipPath: `polygon(0% 0%, ${sliderPosition}% 0%, ${sliderPosition}% 100%, 0% 100%)` }}
                 >
                     <img
-                        src={`data:${mimeType};base64,${generatedImage}`}
+                        src={`data:${finalGeneratedMimeType};base64,${generatedImage}`}
                         alt="Miniatura generada"
                         className="absolute inset-0 w-full h-full object-cover"
                     />

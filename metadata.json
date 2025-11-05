@@ -1,5 +1,5 @@
 {
   "name": "Thumbnail Expression Editor",
-  "description": "An application to upload a thumbnail image and use AI to either change the facial expression of a person or create a short 3-5 second animation from the image.",
+  "description": "An application to upload a thumbnail image and use AI to change the facial expression, adjust facial features, or alter the hair style of a person in the image.",
   "requestFramePermissions": []
 }
